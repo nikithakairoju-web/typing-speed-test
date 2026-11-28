@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeFlow — Typing Speed Test</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--text:#edf3ff;--muted:#93a4c2;--accent:#7c9cff;--accent2:#a78bfa;--green:#43d9a3;--red:#ff6b83;--line:#263451}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#1b2a50 0,transparent 35%),radial-gradient(circle at 100% 20%,#28204b 0,transparent 30%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);padding:28px 18px}
+.wrap{max-width:1000px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.brand{display:flex;gap:11px;align-items:center;font-size:20px;font-weight:800;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#10172b;font-weight:900;font-size:20px;box-shadow:0 8px 25px #7c9cff44}.tag{font-size:12px;color:#c3d0ec;border:1px solid #344363;padding:7px 12px;border-radius:30px;background:#ffffff08}
+.hero{text-align:center;margin-bottom:28px}.eyebrow{color:#aabcf1;text-transform:uppercase;letter-spacing:2.5px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,52px);letter-spacing:-2px;margin:12px 0 10px;line-height:1.05}.hero h1 span{background:linear-gradient(90deg,#9db7ff,#c3a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:30px 0 17px}.stat{background:#121a2ddd;border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:0 12px 30px #0002}.stat label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin-bottom:8px}.stat strong{font-size:27px;letter-spacing:-1px}.stat small{font-size:12px;color:var(--muted);margin-left:4px}
+.card{background:linear-gradient(145deg,#151f35f5,#10182af5);border:1px solid #2a3959;border-radius:22px;padding:25px;box-shadow:0 22px 65px #0004}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px;flex-wrap:wrap}.section-title{font-weight:750;font-size:14px}.controls{display:flex;gap:8px;align-items:center}.select{background:#0d1527;border:1px solid #30405f;color:#dce6ff;border-radius:10px;padding:9px 12px;font:inherit;font-size:12px;outline:none}
+.passage{background:#0b1324;border:1px solid #273653;border-radius:15px;padding:22px;min-height:132px;font-size:18px;line-height:1.9;color:#7183a5;letter-spacing:.15px;user-select:none}.passage span.correct{color:var(--green)}.passage span.incorrect{color:var(--red);background:#ff6b8320;border-radius:3px}.passage span.current{border-left:2px solid #b5c7ff;margin-left:-2px}
+.input-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:18px 0 9px}.typing{width:100%;height:115px;resize:vertical;background:#0b1324;border:1px solid #30405f;border-radius:14px;padding:16px;color:#edf3ff;font:16px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;transition:.2s}.typing:focus{border-color:#829fff;box-shadow:0 0 0 3px #829fff20}.typing:disabled{opacity:.65;cursor:not-allowed}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;flex-wrap:wrap}.hint{color:var(--muted);font-size:12px}.buttons{display:flex;gap:9px}.btn{border:0;border-radius:11px;padding:12px 19px;font-weight:750;font-size:13px;cursor:pointer;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary{background:linear-gradient(100deg,#8ba8ff,#b69aff);color:#10172b;box-shadow:0 7px 22px #8ba8ff33}.secondary{background:#202d47;color:#dce6ff;border:1px solid #354665}
+.result{display:none;margin-top:18px;padding:18px;border:1px solid #3b5279;border-radius:15px;background:#192744}.result.show{display:block}.result h3{margin:0 0 6px}.result p{margin:0;color:var(--muted);font-size:13px}.result-grid{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}.result-grid strong{display:block;font-size:24px}.result-grid span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+footer{text-align:center;color:#7183a5;font-size:11px;margin:24px 0 5px}
+@media(max-width:650px){body{padding:18px 13px}.top{margin-bottom:34px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.card{padding:16px}.passage{font-size:16px;padding:16px}.hero p{font-size:13px}.hint{width:100%}.actions{align-items:stretch}.buttons{width:100%}.btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">T</div>TypeFlow</div><div class="tag">✦ Improve a little every day</div></header>
+<section class="hero"><div class="eyebrow">Typing practice · Measure your progress</div><h1>Find your <span>typing flow.</span></h1><p>Test your speed, sharpen your accuracy, and watch your skills grow.</p></section>
+<section class="stats" aria-label="Typing statistics">
+<div class="stat"><label>Time left</label><strong id="time">60</strong><small>sec</small></div>
+<div class="stat"><label>Speed</label><strong id="wpm">0</strong><small>WPM</small></div>
+<div class="stat"><label>Accuracy</label><strong id="accuracy">100</strong><small>%</small></div>
+<div class="stat"><label>Characters</label><strong id="chars">0</strong><small>typed</small></div>
+</section>
+<main class="card">
+<div class="toolbar"><div class="section-title">Your typing challenge</div><div class="controls"><select class="select" id="duration" aria-label="Test duration"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="120">2 minutes</option></select><select class="select" id="level" aria-label="Passage difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Advanced</option></select></div></div>
+<div class="passage" id="passage" aria-label="Text to type"></div>
+<div class="input-label"><label for="typing">Start typing here</label><span id="progress">0% completed</span></div>
+<textarea id="typing" class="typing" placeholder="Press Start Test, then type the passage above..." disabled spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="actions"><div class="hint" id="status">Ready when you are. Choose a level and begin!</div><div class="buttons"><button class="btn secondary" id="reset">↻ Reset</button><button class="btn primary" id="start">Start Test →</button></div></div>
+<div class="result" id="result"><h3 id="resultTitle">Great effort!</h3><p id="resultText">Here are your results.</p><div class="result-grid"><div><strong id="finalWpm">0</strong><span>Words per minute</span></div><div><strong id="finalAcc">100%</strong><span>Accuracy</span></div><div><strong id="finalCorrect">0</strong><span>Correct characters</span></div></div></div>
+</main>
+<footer>TYPE AT YOUR OWN PACE · BUILT TO HELP YOU GET BETTER</footer>
+</div>
+<script>
+const passages={
+ easy:["The best way to learn a new skill is to practice a little every day. Stay patient, focus on your progress, and celebrate every small improvement. Great things take time.","A calm mind and steady hands can make any task easier. Read each word carefully, type with confidence, and enjoy the simple rhythm of learning something new."],
+ medium:["Technology makes it easier for people to connect, share ideas, and discover new opportunities. With regular practice and curiosity, we can turn small steps into meaningful achievements.","Success is not always about moving quickly. It is about building good habits, staying consistent, and learning from every mistake. Keep your focus on progress rather than perfection."],
+ hard:["The most valuable discoveries often begin with a question, followed by patience, experimentation, and the courage to challenge familiar assumptions. Precision improves when curiosity meets consistent practice.","Digital communication has transformed the way communities exchange information, collaborate across distances, and solve complex problems. Clear thinking and accurate expression remain essential skills."]
+};
+const passageEl=document.getElementById('passage'), input=document.getElementById('typing'), timeEl=document.getElementById('time'), wpmEl=document.getElementById('wpm'), accEl=document.getElementById('accuracy'), charsEl=document.getElementById('chars'), progressEl=document.getElementById('progress'), statusEl=document.getElementById('status'), startBtn=document.getElementById('start'), resetBtn=document.getElementById('reset'), result=document.getElementById('result');
+let target='',remaining=60,total=60,timer=null,started=false,finished=false;
+function choosePassage(){const list=passages[document.getElementById('level').value];return list[Math.floor(Math.random()*list.length)]}
+function render(text=''){passageEl.innerHTML='';for(let i=0;i<target.length;i++){const s=document.createElement('span');s.textContent=target[i];if(i<text.length)s.className=text[i]===target[i]?'correct':'incorrect';else if(i===text.length)s.className='current';passageEl.appendChild(s)}}
+function stats(){const typed=input.value;let correct=0;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])correct++;const elapsed=Math.max(1,total-remaining);const minutes=elapsed/60;const wpm=Math.round((correct/5)/minutes)||0;const accuracy=typed.length?Math.round(correct/typed.length*100):100;wpmEl.textContent=wpm;accEl.textContent=accuracy;charsEl.textContent=typed.length;progressEl.textContent=Math.min(100,Math.round(typed.length/target.length*100))+'% completed';return{correct,accuracy,wpm,typed}}
+function setup(){clearInterval(timer);timer=null;started=false;finished=false;remaining=total=Number(document.getElementById('duration').value);target=choosePassage();input.value='';input.disabled=true;timeEl.textContent=remaining;wpmEl.textContent='0';accEl.textContent='100';charsEl.textContent='0';progressEl.textContent='0% completed';statusEl.textContent='Ready when you are. Choose a level and begin!';startBtn.textContent='Start Test →';result.classList.remove('show');render()}
+function finish(){if(finished)return;finished=true;clearInterval(timer);input.disabled=true;const s=stats();startBtn.textContent='Try Again →';statusEl.textContent='Test complete — well done!';document.getElementById('resultTitle').textContent=s.accuracy>=95?'Excellent accuracy!':s.wpm>=35?'Great work!':'Practice makes progress!';document.getElementById('resultText').textContent='You completed the typing test. Keep practicing to improve your score.';document.getElementById('finalWpm').textContent=s.wpm;document.getElementById('finalAcc').textContent=s.accuracy+'%';document.getElementById('finalCorrect').textContent=s.correct;result.classList.add('show')}
+function start(){if(started&&!finished)return;if(finished)setup();started=true;input.disabled=false;input.focus();statusEl.textContent='Timer is running — keep typing!';startBtn.textContent='Test in progress';timer=setInterval(()=>{remaining--;timeEl.textContent=remaining;if(remaining<=0)finish()},1000)}
+startBtn.addEventListener('click',()=>{if(finished){setup();start()}else if(!started)start()});
+resetBtn.addEventListener('click',setup);
+input.addEventListener('input',()=>{if(!started||finished)return;render(input.value);const s=stats();if(input.value.length>=target.length)finish()});
+document.getElementById('duration').addEventListener('change',setup);
+document.getElementById('level').addEventListener('change',setup);
+setup();
+</script>
+</body>
+</html>
